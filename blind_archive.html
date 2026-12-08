@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAEK JIHO (@baek_jiho) — BLIND ARCHIVE | Pinterest</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <!-- Google Fonts: Inter & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            void: '#09090b',
+            obsidian: '#111114',
+            charcoal: '#18181b',
+            amberbronze: '#a16207',
+            sandgold: '#d6c7b2',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 커스텀 스크롤바 및 메이슨리 레이아웃 스타일 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+
+    /* 가로 스크롤바 숨김 (보드 탭용) */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Pinterest 스타일 컬럼 메이슨리 */
+    .masonry-grid {
+      column-count: 2;
+      column-gap: 0.875rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 3;
+        column-gap: 1.125rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid {
+        column-count: 4;
+        column-gap: 1.25rem;
+      }
+    }
+    @media (min-width: 1280px) {
+      .masonry-grid {
+        column-count: 5;
+        column-gap: 1.25rem;
+      }
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.125rem;
+    }
+
+    /* 모달 애니메이션 */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#09090b] text-zinc-100 font-sans antialiased selection:bg-[#a16207]/40 selection:text-[#d6c7b2]">
+
+  <!-- 상단 고정 네비게이션 -->
+  <header class="sticky top-0 z-40 bg-[#09090b]/90 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center gap-3 sm:gap-5">
+      <!-- 브랜드 로고 -->
+      <button
+        type="button"
+        onclick="resetAllFilters()"
+        class="flex items-center gap-2.5 shrink-0 group cursor-pointer focus:outline-none"
+        title="홈 / 전체 핀 보기"
+      >
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#a16207] to-[#713f12] flex items-center justify-center shadow-lg shadow-amber-950/40 border border-[#d6c7b2]/25 group-hover:scale-105 transition">
+          <i class="fa-brands fa-pinterest-p text-white text-base"></i>
+        </div>
+        <div class="hidden sm:flex flex-col text-left">
+          <span class="text-xs font-bold tracking-[0.22em] text-[#d6c7b2] uppercase">BLIND ARCHIVE</span>
+          <span class="text-[10px] tracking-[0.16em] text-zinc-500">VIP ESCORT · MOODBOARD</span>
+        </div>
+      </button>
+
+      <!-- 실시간 검색창 -->
+      <div class="relative flex-1 max-w-2xl">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs sm:text-sm pointer-events-none"></i>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="세단, 런웨이, 새벽 한남, 위스키, 틴팅, 태그 검색..."
+          class="w-full bg-[#111114] hover:bg-[#16161a] focus:bg-[#16161a] border border-zinc-800 focus:border-[#a16207]/70 rounded-full pl-9 sm:pl-10 pr-9 py-2 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 outline-none transition"
+        />
+        <button
+          id="clear-search-btn"
+          type="button"
+          onclick="clearSearch()"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 items-center justify-center text-[10px] cursor-pointer"
+          aria-label="검색어 지우기"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- 우측 액션 버튼 (저장됨 필터 / 공유) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="nav-saved-btn"
+          type="button"
+          onclick="toggleSavedOnly()"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full text-xs font-medium bg-[#111114] hover:bg-zinc-800/90 text-zinc-300 border border-zinc-800 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-bookmark text-[11px] text-[#d6c7b2]"></i>
+          <span class="hidden md:inline">저장됨</span>
+          <span id="saved-count-badge" class="px-1.5 py-0.2 rounded-full bg-zinc-800 text-[10px] text-[#d6c7b2] font-semibold">0</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="copyProfileLink()"
+          class="w-9 h-9 rounded-full bg-[#111114] hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center justify-center transition cursor-pointer"
+          title="아카이브 링크 복사"
+          aria-label="아카이브 링크 복사"
+        >
+          <i class="fa-solid fa-arrow-up-from-bracket text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 보드 필터 바 -->
+    <div class="border-t border-zinc-800/60 bg-[#09090b]/95">
+      <div id="board-filter-bar" class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- JS로 필터 버튼 렌더링 -->
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-6 pt-6 sm:pt-9 pb-20">
+
+    <!-- 프로필 헤더 섹션 -->
+    <section class="max-w-3xl mx-auto text-center mb-8 sm:mb-10">
+      <div class="relative inline-block mb-4">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[2px] bg-gradient-to-tr from-[#a16207] via-[#d6c7b2]/60 to-zinc-800 mx-auto shadow-2xl">
+          <img
+            id="profile-avatar"
+            src="profile_jiho.png"
+            alt="백지호 프로필"
+            class="w-full h-full rounded-full object-cover bg-[#111114]"
+          />
+        </div>
+        <span
+          class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#111114] border border-[#a16207]/60 text-[10px] tracking-[0.18em] text-[#d6c7b2] font-medium whitespace-nowrap shadow-md"
+        >
+          🟤 BLIND MOMENT
+        </span>
+      </div>
+
+      <div class="mt-2 flex items-center justify-center gap-2">
+        <h1 class="font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-zinc-100">
+          BAEK JIHO
+        </h1>
+        <span class="px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-400">
+          백지호
+        </span>
+      </div>
+
+      <p class="text-xs text-zinc-500 tracking-wider mt-1">
+        @baek_jiho · SEOUL / MILAN / PARIS
+      </p>
+
+      <!-- 캐릭터 소개 문구 -->
+      <p class="mt-3.5 text-xs sm:text-sm text-zinc-300 max-w-lg mx-auto leading-relaxed font-light">
+        “연애? 귀찮게 뭐 하러 해. 굳이 연애 안 해도 주위에 사람은 넘치는데.”
+      </p>
+      <p class="mt-1.5 text-[11px] text-zinc-500 tracking-wide">
+        31 · 194cm · Editorial Model · Private Chauffeur Sedan Archive
+      </p>
+
+      <!-- 팔로워 / 월간 조회수 -->
+      <div class="mt-4 flex items-center justify-center gap-4 text-xs text-zinc-400">
+        <span><strong class="text-zinc-200 font-semibold">148.2K</strong> 팔로워</span>
+        <span class="text-zinc-700">•</span>
+        <span><strong class="text-zinc-200 font-semibold">3.4M</strong> 월간 조회수</span>
+        <span class="text-zinc-700">•</span>
+        <span><strong class="text-zinc-200 font-semibold">4</strong> 큐레이션 보드</span>
+      </div>
+
+      <!-- 프로필 탭 (전체 핀 / 보드별 보기 / 저장됨) -->
+      <div class="mt-6 inline-flex items-center p-1 rounded-full bg-[#111114] border border-zinc-800/90">
+        <button
+          id="tab-created"
+          type="button"
+          onclick="setProfileTab('created')"
+          class="px-4 py-1.5 rounded-full text-xs font-medium bg-zinc-800 text-[#d6c7b2] transition cursor-pointer"
+        >
+          생성됨 (All Pins)
+        </button>
+        <button
+          id="tab-boards"
+          type="button"
+          onclick="setProfileTab('boards')"
+          class="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer"
+        >
+          보드 (Boards)
+        </button>
+        <button
+          id="tab-saved"
+          type="button"
+          onclick="setProfileTab('saved')"
+          class="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer"
+        >
+          저장됨 (Saved)
+        </button>
+      </div>
+    </section>
+
+    <!-- 보드 쇼케이스 바 -->
+    <section id="boards-showcase-section" class="mb-8 sm:mb-10">
+      <div class="flex items-center justify-between mb-3.5 px-0.5">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#a16207]"></span>
+          <h2 class="text-xs font-semibold tracking-[0.18em] text-zinc-400 uppercase">
+            CURATED BOARDS
+          </h2>
+        </div>
+        <button
+          id="reset-board-inline"
+          type="button"
+          onclick="selectBoard('ALL')"
+          class="hidden text-xs text-[#d6c7b2] hover:underline cursor-pointer"
+        >
+          전체 보드 보기
+        </button>
+      </div>
+
+      <div id="boards-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- JS로 4개 보드 카드 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 현재 필터 상태 표시 바 -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-zinc-800/70">
+      <div class="flex items-center gap-2 text-xs text-zinc-400">
+        <span id="current-view-label" class="font-medium text-zinc-200">전체 아카이브 핀</span>
+        <span class="text-zinc-600">·</span>
+        <span><strong id="visible-pin-count" class="text-[#d6c7b2]">0</strong>개의 핀</span>
+      </div>
+      <div class="text-[11px] text-zinc-500">
+        카드를 눌러 상세 기록 및 메모 확인
+      </div>
+    </div>
+
+    <!-- 핀터레스트 메이슨리 그리드 -->
+    <section aria-label="핀 아카이브 그리드">
+      <div id="masonry-grid" class="masonry-grid">
+        <!-- JS로 핀 카드 렌더링 -->
+      </div>
+
+      <!-- 검색/필터 결과 없음 상태 -->
+      <div id="empty-state" class="hidden py-20 text-center">
+        <div class="w-12 h-12 rounded-full bg-[#111114] border border-zinc-800 flex items-center justify-center mx-auto mb-3 text-zinc-500">
+          <i class="fa-regular fa-compass text-lg"></i>
+        </div>
+        <p class="text-sm font-medium text-zinc-300">조건에 맞는 아카이브 핀이 없습니다.</p>
+        <p class="text-xs text-zinc-500 mt-1">다른 키워드로 검색하거나 보드 필터를 초기화해 보세요.</p>
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="mt-4 px-4 py-2 rounded-full bg-[#a16207] hover:bg-[#854d0e] text-xs font-medium text-white transition cursor-pointer"
+        >
+          전체 핀 다시 보기
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 모바일 & 데스크톱 완벽 대응 핀 상세 모달 -->
+  <div
+    id="pin-modal"
+    class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-3 sm:p-6 flex items-start md:items-center justify-center overflow-y-auto overscroll-contain"
+    style="-webkit-overflow-scrolling: touch;"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-pin-title"
+  >
+    <!-- 모바일에서는 카드 전체가 max-h-[88dvh] overflow-y-auto 로 막힘없이 스크롤, 데스크톱에서는 2단 고정 높이 -->
+    <div class="relative w-full max-w-5xl my-auto bg-[#111114] border border-zinc-800 rounded-2xl overflow-y-auto md:overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 max-h-[88dvh] md:max-h-[640px] modal-animate">
+
+      <!-- 닫기 버튼 (모바일 스크롤 시 상단 고정, 데스크톱 우상단 고정) -->
+      <button
+        id="close-pin-modal"
+        type="button"
+        onclick="closePinModal()"
+        class="sticky md:absolute top-3 ml-auto mr-3 md:mr-0 md:right-3 z-30 w-9 h-9 rounded-full bg-zinc-900/95 hover:bg-zinc-800 text-zinc-200 flex items-center justify-center border border-zinc-700/90 shadow-lg transition cursor-pointer shrink-0"
+        aria-label="모달 닫기"
+      >
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <!-- 좌측(모바일 상단): 핀 이미지 영역 -->
+      <div class="bg-[#09090b] flex items-center justify-center w-full md:h-[640px] relative overflow-hidden shrink-0 border-b md:border-b-0 md:border-r border-zinc-800/80 -mt-9 md:mt-0">
+        <img
+          id="modal-pin-image"
+          src=""
+          alt="핀 상세 이미지"
+          class="w-full h-auto max-h-[62dvh] md:max-h-full md:h-full object-cover"
+        />
+        <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[10px] tracking-[0.16em] text-[#d6c7b2]">
+          <span id="modal-pin-ratio-badge">3:4 ARCHIVE</span>
+        </div>
+      </div>
+
+      <!-- 우측(모바일 하단): 상세 정보, 저장, 캡션, 메모/댓글, 연관 핀 -->
+      <div class="flex flex-col md:h-[640px] bg-[#111114] min-h-0">
+
+        <!-- 상단 액션 바 (저장 버튼 / 링크 복사 / 이미지 새창) -->
+        <div class="p-4 sm:px-6 border-b border-zinc-800/80 flex items-center justify-between gap-2 pr-14 shrink-0 bg-[#111114]">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="copyCurrentPinLink()"
+              class="w-9 h-9 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center justify-center transition cursor-pointer"
+              title="핀 링크 복사"
+              aria-label="핀 링크 복사"
+            >
+              <i class="fa-solid fa-link text-xs"></i>
+            </button>
+            <button
+              type="button"
+              onclick="downloadCurrentPin()"
+              class="w-9 h-9 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center justify-center transition cursor-pointer"
+              title="이미지 저장 안내"
+              aria-label="이미지 저장"
+            >
+              <i class="fa-solid fa-download text-xs"></i>
+            </button>
+          </div>
+
+          <button
+            id="modal-save-btn"
+            type="button"
+            onclick="toggleSaveActivePin()"
+            class="px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition cursor-pointer shadow-md"
+          >
+            저장
+          </button>
+        </div>
+
+        <!-- 데스크톱 전용 내부 스크롤 영역 (모바일은 부모 카드가 통째로 스크롤) -->
+        <div id="modal-detail-scroll" class="md:flex-1 md:overflow-y-auto p-4 sm:p-6 space-y-5">
+          <!-- 보드 & 시간 메타 -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button
+              id="modal-board-pill"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-medium text-[#d6c7b2] transition cursor-pointer"
+            >
+              <i class="fa-solid fa-layer-group text-[10px] text-[#a16207]"></i>
+              <span id="modal-pin-board">EDITORIAL & RUNWAY</span>
+            </button>
+            <span id="modal-pin-meta" class="text-[11px] text-zinc-500">02:40 · SEOUL</span>
+          </div>
+
+          <!-- 타이틀 & 백지호의 나른한 에디토리얼 메모 -->
+          <div>
+            <h3 id="modal-pin-title" class="font-serif text-xl sm:text-2xl font-semibold text-zinc-100 leading-snug">
+              핀 제목
+            </h3>
+            <p id="modal-pin-caption" class="mt-2.5 text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line font-light">
+              핀 설명
+            </p>
+          </div>
+
+          <!-- 태그 목록 -->
+          <div id="modal-pin-tags" class="flex flex-wrap gap-1.5">
+            <!-- JS로 태그 렌더링 -->
+          </div>
+
+          <!-- 업로더 프로필 라인 -->
+          <div class="p-3 rounded-xl bg-[#09090b] border border-zinc-800/80 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <img
+                id="modal-author-avatar"
+                src="profile_jiho.png"
+                alt="백지호"
+                class="w-9 h-9 rounded-full object-cover border border-zinc-700"
+              />
+              <div>
+                <p class="text-xs font-semibold text-zinc-100 flex items-center gap-1.5">
+                  백지호 (BAEK JIHO)
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#a16207]"></span>
+                </p>
+                <p class="text-[11px] text-zinc-500">@baek_jiho · 148.2K 팔로워</p>
+              </div>
+            </div>
+            <span class="text-[10px] tracking-[0.15em] text-zinc-500 uppercase">ARCHIVE</span>
+          </div>
+
+          <!-- 방문자 메모 / 댓글 섹션 -->
+          <div class="border-t border-zinc-800/80 pt-4">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-xs font-semibold text-zinc-200">
+                메모 및 코멘트 <span id="modal-comment-count" class="text-[#d6c7b2] ml-1">0</span>
+              </h4>
+              <span class="text-[11px] text-zinc-500">PRIVATE LOG</span>
+            </div>
+
+            <div id="modal-comments-list" class="space-y-2.5 mb-3.5">
+              <!-- JS로 댓글 렌더링 -->
+            </div>
+
+            <form id="modal-comment-form" class="flex items-center gap-2">
+              <input
+                id="modal-comment-input"
+                type="text"
+                placeholder="이 무드에 짧은 메모 남기기..."
+                class="flex-1 bg-[#09090b] border border-zinc-800 focus:border-[#a16207]/70 rounded-full px-3.5 py-2 text-xs text-zinc-100 placeholder-zinc-500 outline-none transition"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2 rounded-full bg-zinc-800 hover:bg-[#a16207] text-xs font-medium text-zinc-100 hover:text-white transition cursor-pointer shrink-0"
+              >
+                등록
+              </button>
+            </form>
+          </div>
+
+          <!-- 비슷한 무드의 핀 더 보기 -->
+          <div class="border-t border-zinc-800/80 pt-4">
+            <h4 class="text-xs font-semibold tracking-wider text-zinc-400 uppercase mb-3">
+              비슷한 무드의 핀 더 보기
+            </h4>
+            <div id="modal-related-pins" class="grid grid-cols-3 gap-2.5">
+              <!-- JS로 연관 핀 3개 렌더링 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 하단 토스트 알림 -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-200"
+  >
+    <div class="px-4 py-2.5 rounded-full bg-[#18181b]/95 border border-[#a16207]/60 text-xs text-[#d6c7b2] shadow-2xl flex items-center gap-2 backdrop-blur-md">
+      <span class="w-2 h-2 rounded-full bg-[#a16207]"></span>
+      <span id="toast-message">알림 메시지</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 인라인 SVG 폴백 생성기 (이미지 로드 실패 시 다크 럭셔리 에디토리얼 그래픽)
+    // =========================================================================
+    function escapeXml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getFallbackPinSvg(filename, tag, width = 600, height = 800) {
+      const safeName = escapeXml(filename);
+      const safeTag = escapeXml(tag);
+      const midY = Math.round(height / 2);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+        <defs>
+          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1c1917"/>
+            <stop offset="50%" stop-color="#111114"/>
+            <stop offset="100%" stop-color="#09090b"/>
+          </linearGradient>
+          <radialGradient id="amberGlow" cx="50%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#a16207" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="${width}" height="${height}" fill="url(#bgGrad)"/>
+        <rect width="${width}" height="${height}" fill="url(#amberGlow)"/>
+        <rect x="28" y="28" width="${width - 56}" height="${height - 56}" rx="14" fill="none" stroke="#27272a" stroke-width="1.5"/>
+        <circle cx="${width / 2}" cy="${midY - 56}" r="5" fill="#a16207"/>
+        <text x="${width / 2}" y="${midY - 18}" fill="#d6c7b2" font-family="Georgia, serif" font-size="16" letter-spacing="4" text-anchor="middle">BLIND ARCHIVE</text>
+        <text x="${width / 2}" y="${midY + 14}" fill="#e4e4e7" font-family="sans-serif" font-size="20" font-weight="600" text-anchor="middle">${safeName}</text>
+        <text x="${width / 2}" y="${midY + 44}" fill="#71717a" font-family="sans-serif" font-size="12" letter-spacing="2.5" text-anchor="middle">${safeTag}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // 프로필 아바타 폴백 세팅
+    const profileAvatarEl = document.getElementById('profile-avatar');
+    const modalAuthorAvatarEl = document.getElementById('modal-author-avatar');
+    const avatarFallback = getFallbackPinSvg('profile_jiho.png', 'BAEK JIHO · 194', 300, 300);
+    profileAvatarEl.onerror = function () {
+      this.onerror = null;
+      this.src = avatarFallback;
+    };
+    modalAuthorAvatarEl.onerror = function () {
+      this.onerror = null;
+      this.src = avatarFallback;
+    };
+
+    // =========================================================================
+    // 2. 보드 및 핀 데이터 (백지호 세계관 반영)
+    // =========================================================================
+    const BOARDS = [
+      {
+        id: 'EDITORIAL & RUNWAY',
+        label: 'EDITORIAL & RUNWAY',
+        krTitle: '에디토리얼 & 런웨이',
+        subtitle: '플래시 터질 때만 켜지는 비즈니스 미소',
+        thumbs: ['jiho_1.png', 'jiho_5.png', 'jiho_9.png'],
+      },
+      {
+        id: 'AFTER HOURS · SEDAN',
+        label: 'AFTER HOURS · SEDAN',
+        krTitle: '애프터 아워 · 세단 뒷좌석',
+        subtitle: '짙은 틴팅 너머, 힘을 뺀 무심한 본체',
+        thumbs: ['jiho_2.png', 'jiho_6.png', 'jiho_10.png'],
+      },
+      {
+        id: 'NIGHT DRIVE · SEOUL',
+        label: 'NIGHT DRIVE · SEOUL',
+        krTitle: '심야 드라이브 · 청담·한남',
+        subtitle: '새벽 두 시의 가로등과 담배 연기',
+        thumbs: ['jiho_3.png', 'jiho_7.png', 'jiho_11.png'],
+      },
+      {
+        id: 'OFF-DUTY MOOD',
+        label: 'OFF-DUTY MOOD',
+        krTitle: '오프 듀티 · 잔향',
+        subtitle: '싱글 몰트, 젖은 아스팔트, 권태로운 여유',
+        thumbs: ['jiho_4.png', 'jiho_8.png', 'jiho_12.png'],
+      },
+    ];
+
+    const PINS = [
+      {
+        id: 1,
+        image: 'jiho_1.png',
+        ratio: 'aspect-[3/4]',
+        svgW: 600,
+        svgH: 800,
+        ratioLabel: '3:4 PORTRAIT',
+        board: 'EDITORIAL & RUNWAY',
+        title: 'MILAN BACKSTAGE · 01:15 AM',
+        caption: '쇼 끝나고 넥타이부터 풀었을 때. 카메라 앞에서는 웃어주지만, 셔터 소리 멈추면 그걸로 끝이지 뭐.',
+        meta: '01:15 · MILANO',
+        tags: ['백스테이지', '수트', '런웨이', '모노크롬', '모델'],
+        comments: [
+          { author: 'archive_v', text: '조명 빠진 직후 무표정 컷이 제일 지호답네.' },
+          { author: 'seoul_noir', text: '실루엣 비율이 비현실적임.' },
+        ],
+      },
+      {
+        id: 2,
+        image: 'jiho_2.png',
+        ratio: 'aspect-[2/3]',
+        svgW: 600,
+        svgH: 900,
+        ratioLabel: '2:3 TALL',
+        board: 'AFTER HOURS · SEDAN',
+        title: 'BEHIND THE TINTED GLASS',
+        caption: '칸막이 없는 세단 뒷좌석. 시트를 끝까지 뒤로 밀어도 다리가 남아서, 그냥 창틀에 팔 얹고 밖이나 보는 편.',
+        meta: '02:40 · 청담동',
+        tags: ['세단', '틴팅', '뒷좌석', '심야', '무심'],
+        comments: [
+          { author: 'vip_escort', text: '창밖 네온 번지는 색감이랑 틴팅 농도가 완벽함.' },
+        ],
+      },
+      {
+        id: 3,
+        image: 'jiho_3.png',
+        ratio: 'aspect-[4/5]',
+        svgW: 600,
+        svgH: 750,
+        ratioLabel: '4:5 EDITORIAL',
+        board: 'NIGHT DRIVE · SEOUL',
+        title: 'HANNAM BRIDGE · RAIN & HEADLIGHTS',
+        caption: '비 오는 새벽 한남대교. 목적지는 딱히 없는데, 조용히 굴러가는 차 안 공기가 나쁘지 않아서.',
+        meta: '03:10 · 한남대교',
+        tags: ['한남동', '새벽드라이브', '비오는날', '헤드라이트', '서울'],
+        comments: [],
+      },
+      {
+        id: 4,
+        image: 'jiho_4.png',
+        ratio: 'aspect-square',
+        svgW: 600,
+        svgH: 600,
+        ratioLabel: '1:1 SQUARE',
+        board: 'OFF-DUTY MOOD',
+        title: 'ON THE ROCKS · NEAT & SILENT',
+        caption: '연애? 귀찮게 뭐 하러 해. 굳이 연애 안 해도 주위에 사람은 넘치는데. 혼자 마시는 한 잔이 제일 깔끔해.',
+        meta: '00:50 · 한남 라운지',
+        tags: ['위스키', '온더락', '새벽', '라운지', '여유'],
+        comments: [
+          { author: 'amber_note', text: '대사부터 분위기까지 완전히 백지호 그 자체.' },
+        ],
+      },
+      {
+        id: 5,
+        image: 'jiho_5.png',
+        ratio: 'aspect-[3/4]',
+        svgW: 600,
+        svgH: 800,
+        ratioLabel: '3:4 PORTRAIT',
+        board: 'EDITORIAL & RUNWAY',
+        title: 'NOIR COAT · STUDIO B-CUT',
+        caption: '에디터가 A컷 고르는 동안 구석에서 찍힌 B컷. 힘 뺀 쪽이 늘 더 마음에 들어.',
+        meta: '19:30 · 성수 스튜디오',
+        tags: ['롱코트', '화보', '비컷', '다크무드', '에디토리얼'],
+        comments: [],
+      },
+      {
+        id: 6,
+        image: 'jiho_6.png',
+        ratio: 'aspect-[2/3]',
+        svgW: 600,
+        svgH: 900,
+        ratioLabel: '2:3 TALL',
+        board: 'AFTER HOURS · SEDAN',
+        title: 'WINDOW DOWN · ASH & NIGHT AIR',
+        caption: '창문 반쯤 내리고 불씨만 털어낼 때. 차 안에 배는 잔향은 가죽 시트랑 섞여야 제맛이지.',
+        meta: '02:15 · 압구정 로데오',
+        tags: ['야간', '가죽시트', '세단', '잔향', '새벽공기'],
+        comments: [
+          { author: 'late_night', text: '이 보드 무드 진짜 독보적이다.' },
+        ],
+      },
+      {
+        id: 7,
+        image: 'jiho_7.png',
+        ratio: 'aspect-[4/5]',
+        svgW: 600,
+        svgH: 750,
+        ratioLabel: '4:5 EDITORIAL',
+        board: 'NIGHT DRIVE · SEOUL',
+        title: 'CHEONGDAM ALLEY · IDLING',
+        caption: '골목 어귀에 잠깐 세워둔 채 울리는 진동 두 번. 받을지 말지는 기분 내키는 대로.',
+        meta: '01:55 · 청담동 뒷골목',
+        tags: ['청담', '정차중', '심야', '네온', '비밀'],
+        comments: [],
+      },
+      {
+        id: 8,
+        image: 'jiho_8.png',
+        ratio: 'aspect-[3/4]',
+        svgW: 600,
+        svgH: 800,
+        ratioLabel: '3:4 PORTRAIT',
+        board: 'OFF-DUTY MOOD',
+        title: 'MORNING AFTER · UNMADE SILK',
+        caption: '점심 다 돼서야 커튼 사이로 들어오는 햇빛. 오늘 스케줄은 오후 늦게부터니까 서두를 이유 없음.',
+        meta: '13:20 · PENTHOUSE',
+        tags: ['오후', '실크', '빛과그림자', '권태', '오프듀티'],
+        comments: [],
+      },
+      {
+        id: 9,
+        image: 'jiho_9.png',
+        ratio: 'aspect-[2/3]',
+        svgW: 600,
+        svgH: 900,
+        ratioLabel: '2:3 TALL',
+        board: 'EDITORIAL & RUNWAY',
+        title: 'PARIS SHOWROOM · SHADOW LINE',
+        caption: '피팅 룸 거울 앞에 서면 조명 각도부터 보이거든. 시선 내리깔고 턱선만 살짝 틀면 끝.',
+        meta: '17:40 · PARIS',
+        tags: ['파리', '쇼룸', '피팅', '실루엣', '수트핏'],
+        comments: [],
+      },
+      {
+        id: 10,
+        image: 'jiho_10.png',
+        ratio: 'aspect-square',
+        svgW: 600,
+        svgH: 600,
+        ratioLabel: '1:1 SQUARE',
+        board: 'AFTER HOURS · SEDAN',
+        title: 'REARVIEW MIRROR · EYE CONTACT',
+        caption: '룸미러 너머로 시선 마주칠 때의 묘한 정적. 말 많이 하는 건 피곤하고, 눈빛으로 알아들으면 편하지.',
+        meta: '02:48 · 강변북로',
+        tags: ['룸미러', '시선', '강변북로', '세단', '텐션'],
+        comments: [
+          { author: 'blind_moment', text: '칸막이 없는 세단 설정이 여기서 확 살아나네요.' },
+        ],
+      },
+      {
+        id: 11,
+        image: 'jiho_11.png',
+        ratio: 'aspect-[3/4]',
+        svgW: 600,
+        svgH: 800,
+        ratioLabel: '3:4 PORTRAIT',
+        board: 'NIGHT DRIVE · SEOUL',
+        title: 'NAMSAN TUNNEL · AMBER LIGHTS',
+        caption: '터널 안 주황빛 조명이 스쳐 지나갈 때마다 표정이 반씩 가려지는 순간.',
+        meta: '00:35 · 남산 1호 터널',
+        tags: ['남산터널', '앰버라이트', '드라이브', '야경', '서울'],
+        comments: [],
+      },
+      {
+        id: 12,
+        image: 'jiho_12.png',
+        ratio: 'aspect-[4/5]',
+        svgW: 600,
+        svgH: 750,
+        ratioLabel: '4:5 EDITORIAL',
+        board: 'OFF-DUTY MOOD',
+        title: 'SILVER LIGHTER & WATCH',
+        caption: '필요한 것만 남기고 다 덜어낸 테이블 위. 가볍고 무심할수록 오래 가는 법이야.',
+        meta: '23:10 · PRIVATE SUITE',
+        tags: ['라이터', '시계', '오브제', '미니멀', '다크럭셔리'],
+        comments: [],
+      },
+    ];
+
+    // =========================================================================
+    // 3. 애플리케이션 상태 관리
+    // =========================================================================
+    let selectedBoard = 'ALL';
+    let searchQuery = '';
+    let savedOnly = false;
+    let savedPinIds = new Set([2, 4, 10]); // 기본 저장된 대표 핀 3개
+    let activePinId = null;
+
+    // =========================================================================
+    // 4. 토스트 알림 유틸리티
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      banner.classList.remove('opacity-0', 'translate-y-3');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 5. 상단 보드 필터 바 & 보드 쇼케이스 카드 렌더링
+    // =========================================================================
+    function renderBoardFilterBar() {
+      const bar = document.getElementById('board-filter-bar');
+      const items = [
+        { id: 'ALL', label: '전체 핀' },
+        ...BOARDS.map(b => ({ id: b.id, label: b.label })),
+      ];
+
+      bar.innerHTML = items.map(item => {
+        const isActive = selectedBoard === item.id && !savedOnly;
+        return `
+          <button
+            type="button"
+            onclick="selectBoard('${item.id}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition cursor-pointer ${
+              isActive
+                ? 'bg-[#a16207] text-white shadow-md shadow-amber-950/40'
+                : 'bg-[#111114] hover:bg-zinc-800/90 text-zinc-400 hover:text-zinc-200 border border-zinc-800/90'
+            }"
+          >
+            ${item.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderBoardsShowcase() {
+      const grid = document.getElementById('boards-grid');
+      grid.innerHTML = BOARDS.map(board => {
+        const boardPins = PINS.filter(p => p.board === board.id);
+        const isSelected = selectedBoard === board.id;
+
+        const thumb0 = board.thumbs[0];
+        const thumb1 = board.thumbs[1];
+        const thumb2 = board.thumbs[2];
+
+        return `
+          <button
+            type="button"
+            onclick="selectBoard('${board.id}')"
+            class="group text-left rounded-2xl bg-[#111114] border ${
+              isSelected ? 'border-[#a16207] ring-1 ring-[#a16207]/50' : 'border-zinc-800/90 hover:border-zinc-700'
+            } p-2.5 transition cursor-pointer focus:outline-none"
+          >
+            <!-- 3분할 콜라주 썸네일 -->
+            <div class="grid grid-cols-3 gap-1 h-28 sm:h-32 rounded-xl overflow-hidden bg-[#09090b]">
+              <div class="col-span-2 h-full overflow-hidden">
+                <img
+                  src="${thumb0}"
+                  alt="${board.label}"
+                  onerror="this.onerror=null; this.src='${getFallbackPinSvg(thumb0, board.id, 400, 300)}';"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+              </div>
+              <div class="col-span-1 grid grid-rows-2 gap-1 h-full overflow-hidden">
+                <img
+                  src="${thumb1}"
+                  alt="${board.label}"
+                  onerror="this.onerror=null; this.src='${getFallbackPinSvg(thumb1, board.id, 200, 150)}';"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <img
+                  src="${thumb2}"
+                  alt="${board.label}"
+                  onerror="this.onerror=null; this.src='${getFallbackPinSvg(thumb2, board.id, 200, 150)}';"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+              </div>
+            </div>
+
+            <div class="mt-2.5 px-1 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold tracking-wider text-zinc-100 truncate group-hover:text-[#d6c7b2] transition">
+                  ${board.label}
+                </p>
+                <p class="text-[11px] text-zinc-500 truncate mt-0.5">
+                  ${board.krTitle} · 핀 ${boardPins.length}개
+                </p>
+              </div>
+              <span class="w-6 h-6 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 group-hover:text-[#d6c7b2] shrink-0">
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. 메이슨리 핀 그리드 렌더링
+    // =========================================================================
+    function getFilteredPins() {
+      return PINS.filter(pin => {
+        if (savedOnly && !savedPinIds.has(pin.id)) return false;
+        if (selectedBoard !== 'ALL' && pin.board !== selectedBoard) return false;
+        if (searchQuery.trim() !== '') {
+          const q = searchQuery.trim().toLowerCase();
+          const inTitle = pin.title.toLowerCase().includes(q);
+          const inCaption = pin.caption.toLowerCase().includes(q);
+          const inBoard = pin.board.toLowerCase().includes(q);
+          const inMeta = pin.meta.toLowerCase().includes(q);
+          const inTags = pin.tags.some(t => t.toLowerCase().includes(q));
+          return inTitle || inCaption || inBoard || inMeta || inTags;
+        }
+        return true;
+      });
+    }
+
+    function renderPinsGrid() {
+      const grid = document.getElementById('masonry-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countEl = document.getElementById('visible-pin-count');
+      const labelEl = document.getElementById('current-view-label');
+      const resetInlineBtn = document.getElementById('reset-board-inline');
+
+      const filtered = getFilteredPins();
+      countEl.textContent = filtered.length;
+
+      // 상단 상태 라벨 갱신
+      if (savedOnly) {
+        labelEl.textContent = '저장된 아카이브 핀 (Saved)';
+      } else if (selectedBoard !== 'ALL') {
+        labelEl.textContent = `보드: ${selectedBoard}`;
+      } else if (searchQuery.trim() !== '') {
+        labelEl.textContent = `'${searchQuery.trim()}' 검색 결과`;
+      } else {
+        labelEl.textContent = '전체 아카이브 핀';
+      }
+
+      if (selectedBoard !== 'ALL') {
+        resetInlineBtn.classList.remove('hidden');
+      } else {
+        resetInlineBtn.classList.add('hidden');
+      }
+
+      // 저장 개수 배지 업데이트
+      document.getElementById('saved-count-badge').textContent = savedPinIds.size;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(pin => {
+        const isSaved = savedPinIds.has(pin.id);
+        const fallbackSvg = getFallbackPinSvg(pin.image, pin.board, pin.svgW, pin.svgH);
+
+        return `
+          <article class="masonry-item group">
+            <div
+              onclick="openPinModal(${pin.id})"
+              class="relative ${pin.ratio} w-full rounded-2xl overflow-hidden bg-[#111114] border border-zinc-800/80 hover:border-[#a16207]/60 shadow-lg cursor-zoom-in transition"
+            >
+              <img
+                src="${pin.image}"
+                alt="${pin.title}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${fallbackSvg}';"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500 ease-out"
+              />
+
+              <!-- 은은한 하단 그라데이션 오버레이 -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/30 opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300"></div>
+
+              <!-- 우상단 저장 버튼 (모바일에서는 항상 접근 가능, 데스크톱 호버 강조) -->
+              <button
+                type="button"
+                onclick="event.stopPropagation(); toggleSavePin(${pin.id});"
+                class="absolute top-3 right-3 z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide shadow-lg transition cursor-pointer ${
+                  isSaved
+                    ? 'bg-zinc-900/95 text-[#d6c7b2] border border-[#a16207]/70'
+                    : 'bg-[#a16207] hover:bg-[#854d0e] text-white sm:opacity-0 sm:group-hover:opacity-100'
+                }"
+              >
+                ${isSaved ? '저장됨' : '저장'}
+              </button>
+
+              <!-- 좌상단 보드 태그 -->
+              <span class="hidden sm:inline-block absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] tracking-wider text-zinc-200 opacity-0 group-hover:opacity-100 transition">
+                ${pin.board.split('·')[0].trim()}
+              </span>
+
+              <!-- 좌하단 출처/무드 라벨 -->
+              <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300">
+                <div class="min-w-0">
+                  <p class="text-[10px] tracking-[0.15em] text-[#d6c7b2] uppercase truncate">
+                    ${pin.meta}
+                  </p>
+                  <p class="text-xs font-medium text-white truncate mt-0.5">
+                    ${pin.title}
+                  </p>
+                </div>
+                <span class="w-7 h-7 rounded-full bg-black/70 border border-white/15 text-zinc-200 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- 카드 하단 미니 캡션 -->
+            <div class="mt-2 px-1 flex items-center justify-between gap-2">
+              <p
+                onclick="openPinModal(${pin.id})"
+                class="text-xs text-zinc-300 hover:text-[#d6c7b2] truncate cursor-pointer transition"
+              >
+                ${pin.title}
+              </p>
+              <span class="text-[10px] text-zinc-500 shrink-0">
+                ${pin.tags[0] ? '#' + pin.tags[0] : ''}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. 필터 및 탭 전환 컨트롤
+    // =========================================================================
+    function syncTabStyles() {
+      const tabCreated = document.getElementById('tab-created');
+      const tabBoards = document.getElementById('tab-boards');
+      const tabSaved = document.getElementById('tab-saved');
+      const navSavedBtn = document.getElementById('nav-saved-btn');
+
+      [tabCreated, tabBoards, tabSaved].forEach(btn => {
+        btn.className = 'px-4 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer';
+      });
+
+      if (savedOnly) {
+        tabSaved.className = 'px-4 py-1.5 rounded-full text-xs font-medium bg-zinc-800 text-[#d6c7b2] transition cursor-pointer';
+        navSavedBtn.classList.add('border-[#a16207]', 'text-[#d6c7b2]');
+      } else {
+        navSavedBtn.classList.remove('border-[#a16207]', 'text-[#d6c7b2]');
+        if (selectedBoard !== 'ALL') {
+          tabBoards.className = 'px-4 py-1.5 rounded-full text-xs font-medium bg-zinc-800 text-[#d6c7b2] transition cursor-pointer';
+        } else {
+          tabCreated.className = 'px-4 py-1.5 rounded-full text-xs font-medium bg-zinc-800 text-[#d6c7b2] transition cursor-pointer';
+        }
+      }
+    }
+
+    function selectBoard(boardId) {
+      savedOnly = false;
+      selectedBoard = boardId;
+      renderBoardFilterBar();
+      renderBoardsShowcase();
+      renderPinsGrid();
+      syncTabStyles();
+    }
+
+    function toggleSavedOnly() {
+      savedOnly = !savedOnly;
+      renderBoardFilterBar();
+      renderPinsGrid();
+      syncTabStyles();
+    }
+
+    function setProfileTab(tab) {
+      if (tab === 'created') {
+        savedOnly = false;
+        selectedBoard = 'ALL';
+        document.getElementById('boards-showcase-section').classList.remove('hidden');
+      } else if (tab === 'boards') {
+        savedOnly = false;
+        document.getElementById('boards-showcase-section').classList.remove('hidden');
+        document.getElementById('boards-showcase-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else if (tab === 'saved') {
+        savedOnly = true;
+      }
+      renderBoardFilterBar();
+      renderBoardsShowcase();
+      renderPinsGrid();
+      syncTabStyles();
+    }
+
+    function resetAllFilters() {
+      selectedBoard = 'ALL';
+      savedOnly = false;
+      searchQuery = '';
+      const searchInput = document.getElementById('search-input');
+      searchInput.value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      document.getElementById('clear-search-btn').classList.remove('flex');
+      renderBoardFilterBar();
+      renderBoardsShowcase();
+      renderPinsGrid();
+      syncTabStyles();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      const searchInput = document.getElementById('search-input');
+      searchInput.value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      document.getElementById('clear-search-btn').classList.remove('flex');
+      renderPinsGrid();
+    }
+
+    // 검색 입력 리스너
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (searchQuery.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.classList.add('flex');
+      } else {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+      renderPinsGrid();
+    });
+
+    // =========================================================================
+    // 8. 핀 저장 토글
+    // =========================================================================
+    function toggleSavePin(pinId) {
+      if (savedPinIds.has(pinId)) {
+        savedPinIds.delete(pinId);
+        showToast('저장 목록에서 해제되었습니다.');
+      } else {
+        savedPinIds.add(pinId);
+        showToast('아카이브 보드에 핀이 저장되었습니다.');
+      }
+      renderPinsGrid();
+      if (activePinId === pinId) {
+        updateModalSaveButton(pinId);
+      }
+    }
+
+    function toggleSaveActivePin() {
+      if (activePinId !== null) {
+        toggleSavePin(activePinId);
+      }
+    }
+
+    function updateModalSaveButton(pinId) {
+      const btn = document.getElementById('modal-save-btn');
+      const isSaved = savedPinIds.has(pinId);
+      if (isSaved) {
+        btn.textContent = '저장됨';
+        btn.className = 'px-5 py-2 rounded-full text-xs font-semibold tracking-wide bg-zinc-800 text-[#d6c7b2] border border-[#a16207]/70 transition cursor-pointer';
+      } else {
+        btn.textContent = '저장';
+        btn.className = 'px-5 py-2 rounded-full text-xs font-semibold tracking-wide bg-[#a16207] hover:bg-[#854d0e] text-white shadow-md transition cursor-pointer';
+      }
+    }
+
+    // =========================================================================
+    // 9. 핀 상세 모달 열기 / 닫기 / 댓글 / 연관 핀
+    // =========================================================================
+    function openPinModal(pinId) {
+      const pin = PINS.find(p => p.id === pinId);
+      if (!pin) return;
+
+      activePinId = pin.id;
+
+      // 이미지 & 폴백 세팅
+      const imgEl = document.getElementById('modal-pin-image');
+      const fallbackSvg = getFallbackPinSvg(pin.image, pin.board, pin.svgW, pin.svgH);
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackSvg;
+      };
+      imgEl.src = pin.image;
+      imgEl.alt = pin.title;
+
+      // 텍스트 및 메타 정보
+      document.getElementById('modal-pin-ratio-badge').textContent = pin.ratioLabel;
+      document.getElementById('modal-pin-board').textContent = pin.board;
+      document.getElementById('modal-pin-meta').textContent = pin.meta;
+      document.getElementById('modal-pin-title').textContent = pin.title;
+      document.getElementById('modal-pin-caption').textContent = pin.caption;
+
+      // 보드 클릭 시 해당 보드로 필터링 후 모달 닫기
+      document.getElementById('modal-board-pill').onclick = () => {
+        closePinModal();
+        selectBoard(pin.board);
+      };
+
+      // 태그 렌더링
+      const tagsEl = document.getElementById('modal-pin-tags');
+      tagsEl.innerHTML = pin.tags.map(tag => `
+        <button
+          type="button"
+          onclick="searchByTag('${tag}')"
+          class="px-2.5 py-1 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] text-zinc-400 hover:text-[#d6c7b2] transition cursor-pointer"
+        >
+          #${tag}
+        </button>
+      `).join('');
+
+      // 저장 버튼, 댓글, 연관 핀 렌더링
+      updateModalSaveButton(pin.id);
+      renderModalComments(pin);
+      renderRelatedPins(pin);
+
+      // 모달 표시 및 스크롤 위치 최상단 초기화
+      const modal = document.getElementById('pin-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      // 모바일 카드 스크롤 및 데스크톱 우측 스크롤 맨 위로 리셋
+      const innerCard = modal.firstElementChild;
+      if (innerCard) innerCard.scrollTop = 0;
+      const desktopScroll = document.getElementById('modal-detail-scroll');
+      if (desktopScroll) desktopScroll.scrollTop = 0;
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      activePinId = null;
+    }
+
+    function searchByTag(tag) {
+      closePinModal();
+      searchQuery = tag;
+      const searchInput = document.getElementById('search-input');
+      searchInput.value = tag;
+      const clearBtn = document.getElementById('clear-search-btn');
+      clearBtn.classList.remove('hidden');
+      clearBtn.classList.add('flex');
+      renderPinsGrid();
+    }
+
+    function renderModalComments(pin) {
+      const listEl = document.getElementById('modal-comments-list');
+      const countEl = document.getElementById('modal-comment-count');
+      countEl.textContent = pin.comments.length;
+
+      if (pin.comments.length === 0) {
+        listEl.innerHTML = `
+          <p class="text-xs text-zinc-500 py-2">
+            아직 남겨진 메모가 없습니다. 첫 코멘트를 기록해 보세요.
+          </p>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = pin.comments.map(c => `
+        <div class="p-2.5 rounded-xl bg-[#09090b] border border-zinc-800/70 flex items-start gap-2.5">
+          <div class="w-6 h-6 rounded-full bg-zinc-800 text-[#d6c7b2] text-[10px] font-semibold flex items-center justify-center shrink-0 mt-0.5 uppercase">
+            ${escapeXml(c.author.slice(0, 1))}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-semibold text-zinc-300">${escapeXml(c.author)}</p>
+            <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed break-words">${escapeXml(c.text)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRelatedPins(currentPin) {
+      const relatedContainer = document.getElementById('modal-related-pins');
+      // 같은 보드 우선, 부족하면 다른 핀에서 3개 추출
+      const sameBoard = PINS.filter(p => p.id !== currentPin.id && p.board === currentPin.board);
+      const others = PINS.filter(p => p.id !== currentPin.id && p.board !== currentPin.board);
+      const related = [...sameBoard, ...others].slice(0, 3);
+
+      relatedContainer.innerHTML = related.map(item => {
+        const fb = getFallbackPinSvg(item.image, item.board, 300, 400);
+        return `
+          <button
+            type="button"
+            onclick="openPinModal(${item.id})"
+            class="group relative aspect-[3/4] rounded-xl overflow-hidden bg-[#09090b] border border-zinc-800 hover:border-[#a16207]/70 transition cursor-pointer text-left"
+          >
+            <img
+              src="${item.image}"
+              alt="${item.title}"
+              onerror="this.onerror=null; this.src='${fb}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <p class="absolute bottom-1.5 left-2 right-2 text-[10px] text-zinc-200 truncate font-medium">
+              ${item.title}
+            </p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 댓글 등록 폼 핸들러
+    document.getElementById('modal-comment-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (activePinId === null) return;
+      const input = document.getElementById('modal-comment-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const pin = PINS.find(p => p.id === activePinId);
+      if (!pin) return;
+
+      pin.comments.push({
+        author: 'guest_vip',
+        text,
+      });
+
+      input.value = '';
+      renderModalComments(pin);
+      showToast('메모가 등록되었습니다.');
+    });
+
+    // =========================================================================
+    // 10. 링크 복사 / 다운로드 안내 / 배경 & ESC 닫기 이벤트
+    // =========================================================================
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('링크가 클립보드에 복사되었습니다.');
+      } catch (err) {
+        showToast('링크 복사에 실패했습니다.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyProfileLink() {
+      copyTextFallback(window.location.href);
+    }
+
+    function copyCurrentPinLink() {
+      const pin = PINS.find(p => p.id === activePinId);
+      const suffix = pin ? `#pin-${pin.id}` : '';
+      copyTextFallback(window.location.origin + window.location.pathname + suffix);
+    }
+
+    function downloadCurrentPin() {
+      const pin = PINS.find(p => p.id === activePinId);
+      if (!pin) return;
+      showToast(`'${pin.image}' 아카이브 이미지 저장이 준비되었습니다.`);
+    }
+
+    // 모달 어두운 바깥 배경 클릭 시 닫기
+    document.getElementById('pin-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'pin-modal') {
+        closePinModal();
+      }
+    });
+
+    // ESC 키로 모달 닫기
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activePinId !== null) {
+        closePinModal();
+      }
+    });
+
+    // =========================================================================
+    // 11. 초기 렌더링 실행
+    // =========================================================================
+    renderBoardFilterBar();
+    renderBoardsShowcase();
+    renderPinsGrid();
+    syncTabStyles();
+  </script>
+</body>
+</html>
