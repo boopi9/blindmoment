@@ -990,7 +990,7 @@
                 ${pin.title}
               </p>
               <span class="text-[10px] text-zinc-500 shrink-0">
-                ${pin.tags[0] ? '#' + pin.tags[0] : ''}
+                ${Array.isArray(pin.tags) && pin.tags[0] ? '#' + pin.tags[0] : ''}
               </span>
             </div>
           </article>
