@@ -37,7 +37,7 @@
         },
       },
     };
-  </script>
+ </script>
   <style>
     /* 커스텀 스크롤바 및 메이슨리 레이아웃 스타일 */
     ::-webkit-scrollbar {
@@ -107,10 +107,17 @@
     .modal-animate {
       animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
+    /* 이미지 길게 누르기 & 드래그 방지 */
+    img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      pointer-events: auto;
+    }
   </style>
 </head>
 <body class="bg-[#09090b] text-zinc-100 font-sans antialiased selection:bg-[#a16207]/40 selection:text-[#d6c7b2]">
-
   <!-- 상단 고정 네비게이션 -->
   <header class="sticky top-0 z-40 bg-[#09090b]/90 backdrop-blur-md border-b border-zinc-800/80">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center gap-3 sm:gap-5">
